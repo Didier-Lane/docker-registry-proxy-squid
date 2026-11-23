@@ -103,13 +103,14 @@ sudo update-ca-trust
 
 ## Usage
 
-Run `make` to generate the `.env` file, you can override any of the below listed [environment variables](#environment-variables) by passing them to `make` when generating the `.env` file
-
-For example, to set the path to the self-signed CA certificate and key in pem format
+Create the `.env.local` [extra environment file] with the following content to persist the `TLS_CA_PEM` variable accross the project lifecycle.
 
 ```shell
-make TLS_CA_PEM=/path/to/CA-key-and-cert.pem
+TLS_CA_PEM=/path/to/CA-key-and-cert.pem
 ```
+
+Run `make` to generate the `.env` file, you can override any of the below listed [environment variables](#environment-variables) by passing them to `make` when generating the `.env` file
+
 
 > [!TIP]
 > You can execute `make clean` to remove the `.env` file
@@ -180,3 +181,5 @@ Run `make up` to start the Registry Proxy
 | IMAGE_TAG             | Tag of the Docker image built, defaults to the `SQUID_VERSION` with a string substitution of `_` with `.` ( eg : `7_6` to `7.6` ) | `7.6`
 | TLS_CA_PEM   | Path to the self-signed CA cert and key in PEM format | null
 | RESTART_POLICY        | Defines the [restart policy](https://docs.docker.com/reference/compose-file/services/#restart) of the registry proxy container | `unless-stopped`
+
+[extra environment file]: ./make/base/docs/env.md#extra-environment-files

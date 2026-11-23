@@ -23,7 +23,9 @@ IMAGE_REPOSITORY		?= $(COMPOSE_PROJECT_NAME)
 IMAGE_TAG				?= $(subst _,.,$(SQUID_VERSION))
 
 # Path where the TLS CA cert and key pem file is located
-TLS_CA_PEM				?= ~/.ssl/DidierLane/CA-key-and-crt.pem
+ifndef TLS_CA_PEM
+$(error variable TLS_CA_PEM is undefined)
+endif
 
 # Docker container restart policy
 RESTART_POLICY			?= unless-stopped
