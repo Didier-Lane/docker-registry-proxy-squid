@@ -14,6 +14,15 @@ ENV DEBIAN_FRONTEND=noninteractive
 SHELL ["/bin/bash", "-Eeuo", "pipefail", "-c"]
 
 RUN <<EOR
+	# cache apt packages
+	# https://hub.docker.com/r/docker/dockerfile#example-cache-apt-packages
+	rm -f /etc/apt/apt.conf.d/docker-clean
+	echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache
+EOR
+
+RUN --mount=type=cache,target=/var/cache/apt \
+	--mount=type=cache,target=/var/lib/apt \
+	<<EOR
 	# Upgrade packages
 	apt-get update
 	apt-get upgrade -y
@@ -55,7 +64,9 @@ ENV SQUID_SIGNATURE_DIGEST_ALG="${SQUID_SIGNATURE_DIGEST%:*}"
 WORKDIR /tmp
 
 # Install build dependencies
-RUN <<EOR
+RUN --mount=type=cache,target=/var/cache/apt \
+	--mount=type=cache,target=/var/lib/apt \
+	<<EOR
 	apt-get install -y \
 		curl \
 		libssl-dev \
