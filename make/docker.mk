@@ -8,8 +8,8 @@ DOCKER_BUILDKIT 		:= 1
 BUILDKIT_PROGRESS		?= auto
 
 # https://hub.docker.com/_/debian
-DEBIAN_VERSION			?= 13.7-slim
-DEBIAN_DIGEST			?= sha256:7378260c0a098d27ac206225db5e7d92b8c7c84ea7afccc86eeb513756bbd392
+DEBIAN_VERSION			?= 13.8-slim
+DEBIAN_DIGEST			?= sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
 
 # https://github.com/squid-cache/squid/releases
 SQUID_REPOSITORY		:= squid-cache/squid
