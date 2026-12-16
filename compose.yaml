@@ -1,7 +1,10 @@
 name: &project_name ${COMPOSE_PROJECT_NAME}
 
-services:
+secrets:
+  tls_ca_pem:
+    file: "${TLS_CA_PEM}"
 
+services:
   squid:
     container_name: *project_name
     image: ${IMAGE_REPOSITORY}:${IMAGE_TAG}
@@ -19,7 +22,8 @@ services:
       - cache:/var/cache/squid
       - ./Dockerfile.d/etc/squid.conf:/etc/squid/squid.conf:ro,z
       - ./Dockerfile.d/etc/storeid.db:/etc/squid/storeid.db:ro,z
-      - ${TLS_CA_PEM}:/etc/squid/ssl/CA.pem:ro,z
+    secrets:
+      - tls_ca_pem
     ports:
       - 3128:3128
     dns:
