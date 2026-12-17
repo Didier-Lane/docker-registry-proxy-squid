@@ -74,6 +74,13 @@ override DEPENDENCIES 	+= jq
 endif
 endif
 
+# appends the github dependency to the list for jq or yq if not present
+ifneq (,$(firstword $(filter jq yq,$(DEPENDENCIES))))
+ifeq (,$(findstring github,$(DEPENDENCIES)))
+override DEPENDENCIES 	+= github
+endif
+endif
+
 # appends selected dependencies makefiles to the include list
 INCLUDED_MAKEFILES		+= $(filter $(foreach dep,$(DEPENDENCIES),%/deps/$(dep).mk),$(DEPS_MAKEFILES))
 
