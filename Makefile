@@ -61,6 +61,10 @@ ifneq (,$(findstring compose,$(DEPENDENCIES)))
 ifeq (,$(findstring dockerhub,$(DEPENDENCIES)))
 override DEPENDENCIES 	+= dockerhub
 endif
+# appends the compose/build.mk makefile if a Dockerfile has been found
+ifneq (,$(shell find . -maxdepth 2 -type f -name 'Dockerfile*'))
+override DEPENDENCIES 	+= compose/build
+endif
 endif
 
 # appends the jq dependency to the list for github or dockerhub if not present

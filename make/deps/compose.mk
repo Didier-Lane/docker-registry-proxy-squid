@@ -24,10 +24,6 @@ docker/check:
 config: # 🐋 Renders the Docker Compose file
 	docker compose config
 
-.PHONY: build
-build: # 🐋 Builds The Docker image
-	docker compose build $(ARGS)
-
 .PHONY: up
 up: # 🐋 Runs The Docker container(s)
 	docker compose up --detach
