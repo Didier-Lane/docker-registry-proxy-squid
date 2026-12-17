@@ -11,6 +11,7 @@ services:
     build:
       context: .
       args:
+        BUILDKIT_SYNTAX: ${BUILDKIT_SYNTAX}
         DEBIAN_VERSION: ${DEBIAN_VERSION}
         DEBIAN_DIGEST: ${DEBIAN_DIGEST}
         SQUID_VERSION: ${SQUID_VERSION}

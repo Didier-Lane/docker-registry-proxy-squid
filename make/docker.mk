@@ -1,12 +1,5 @@
 COMPOSE_PROJECT_NAME	?= registry-proxy
 
-# Ensure BuildKit is enabled for Docker Engine version earlier than 23.0
-# https://docs.docker.com/build/buildkit/#getting-started
-DOCKER_BUILDKIT 		:= 1
-
-# https://docs.docker.com/build/building/variables/#buildkit_progress
-BUILDKIT_PROGRESS		?= auto
-
 # https://hub.docker.com/_/debian
 DEBIAN_VERSION			?= 13.8-slim
 DEBIAN_DIGEST			?= sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
@@ -26,26 +19,3 @@ IMAGE_TAG				?= $(subst _,.,$(SQUID_VERSION))
 ifndef TLS_CA_PEM
 $(error variable TLS_CA_PEM is undefined)
 endif
-
-# Docker container restart policy
-RESTART_POLICY			?= unless-stopped
-
-.PHONY: config
-config: # 🐋 Renders the Docker Compose file
-	docker compose config
-
-.PHONY: build
-build: # 🐋 Builds The Registry Proxy
-	docker compose build
-
-.PHONY: up
-up: # 🐋 Runs The Registry Proxy
-	docker compose up --detach
-
-.PHONY: down
-down: # 🐋 Stops and removes The Registry Proxy
-	docker compose down $(ARGS)
-
-.PHONY: destroy
-destroy: # 🐋 Stops and removes The Registry Proxy and its volumes
-	$(MAKE) down ARGS=--volumes

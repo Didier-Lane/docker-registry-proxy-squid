@@ -1,2 +1,2 @@
-DEPENDENCIES = github dockerhub
+DEPENDENCIES = github compose
 include make/base/Makefile
