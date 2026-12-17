@@ -56,6 +56,13 @@ ifeq (,$(findstring host,$(DEPENDENCIES)))
 override DEPENDENCIES 	+= host
 endif
 
+# appends the dockerhub dependency to the list for compose if not present
+ifneq (,$(findstring compose,$(DEPENDENCIES)))
+ifeq (,$(findstring dockerhub,$(DEPENDENCIES)))
+override DEPENDENCIES 	+= dockerhub
+endif
+endif
+
 # appends the jq dependency to the list for github or dockerhub if not present
 ifneq (,$(firstword $(filter dockerhub github,$(DEPENDENCIES))))
 ifeq (,$(findstring jq,$(DEPENDENCIES)))
