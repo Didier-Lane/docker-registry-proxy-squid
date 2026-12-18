@@ -35,8 +35,8 @@ RUN --mount=type=cache,target=/var/cache/apt \
 		libgcc-13-dev \
 		perl
 	# Create user squid
-	groupadd squid
-	useradd --system --create-home --home-dir /var/cache/squid --gid squid squid
+	useradd --system --uid 999 --create-home \
+		--home-dir /var/cache/squid --user-group squid
 	usermod --append --groups tty squid
 	mkdir -p /var/run/squid
 	chown squid:squid -R /var/run/squid
@@ -46,6 +46,8 @@ EOR
 # build stage
 #
 FROM base AS build
+
+ARG NPROC=2
 
 ARG SQUID_VERSION=7_5
 ARG SQUID_ARCHIVE=squid-7.5.tar.xz
@@ -60,8 +62,6 @@ ENV SQUID_ARCHIVE_DIGEST_ALG="${SQUID_ARCHIVE_DIGEST%:*}"
 ENV SQUID_SIGNATURE_URL="${SQUID_RELEASES}/download/SQUID_${SQUID_VERSION}/${SQUID_SIGNATURE}"
 ENV SQUID_SIGNATURE_DIGEST_HASH="${SQUID_SIGNATURE_DIGEST#*:}"
 ENV SQUID_SIGNATURE_DIGEST_ALG="${SQUID_SIGNATURE_DIGEST%:*}"
-
-WORKDIR /tmp
 
 # Install build dependencies
 RUN --mount=type=cache,target=/var/cache/apt \
@@ -78,15 +78,24 @@ RUN --mount=type=cache,target=/var/cache/apt \
 		gnupg
 EOR
 
+WORKDIR /tmp
+
 # Prepare Squid source
-RUN <<EOR
+RUN --mount=type=cache,target=/tmp \
+	<<EOR
 	# get squid sources tarball
-	curl -fSLO "$SQUID_ARCHIVE_URL"
+	curl \
+		--etag-compare "${SQUID_ARCHIVE}.etag" \
+		--etag-save "${SQUID_ARCHIVE}.etag" \
+		-fSLO "$SQUID_ARCHIVE_URL"
 	# checksum of sources digest
 	# echo "f6058907db0150d2f5d228482b5a9e5678920cf368ae0ccbcecceb2ff4c35106" squid-7.5.tar.xz | "sha256sum" -c -
 	echo "$SQUID_ARCHIVE_DIGEST_HASH" "$SQUID_ARCHIVE" | "${SQUID_ARCHIVE_DIGEST_ALG}sum" -c -
 	# get signature for squid.tar.xz
-	curl -fSLO "$SQUID_SIGNATURE_URL"
+	curl \
+		--etag-compare "${SQUID_SIGNATURE}.etag" \
+		--etag-save "${SQUID_SIGNATURE}.etag" \
+		-fSLO "$SQUID_SIGNATURE_URL"
 	# checksum of signature digest
 	# echo "2637a60ea4e30e7573641d7b07fe8551f063aed08c274287e8fddc23aeda0b28" squid-7.5.tar.xz.asc | "sha256sum" -c -
 	echo "${SQUID_SIGNATURE_DIGEST_HASH}" "$SQUID_SIGNATURE" | "${SQUID_SIGNATURE_DIGEST_ALG}sum" -c -
@@ -106,16 +115,17 @@ EOR
 WORKDIR "/tmp/squid-${SQUID_VERSION/_/.}"
 
 # Build Squid
-RUN <<EOR
-	MACHINE=$(uname -m)
+RUN --mount=type=cache,target=/tmp \
+	<<EOR
 	./configure \
-		--build="$MACHINE" \
-		--host="$MACHINE" \
+		--build=x86_64-linux-gnu \
+		--host=x86_64-linux-gnu \
 		--bindir=/usr/local/bin \
 		--sbindir=/usr/local/sbin \
 		--libexecdir=/usr/local/bin \
 		--sysconfdir=/etc/squid \
 		--datarootdir=/usr/share \
+		--without-man \
 		--with-default-user=squid \
 		--with-swapdir=/var/cache/squid \
 		--with-pidfile=/var/run/squid/squid.pid \
@@ -154,8 +164,7 @@ RUN <<EOR
 		CFLAGS="-g0 -O2" \
 		CXXFLAGS="-g0 -O2" \
 		LDFLAGS="-s"
-	nproc=$(n=$(nproc) ; max_n=6 ; echo $(( n <= max_n ? n : max_n )) )
-	make -j $nproc
+	make -j "$NPROC"
 	make install
 EOR
 
