@@ -31,8 +31,10 @@ services:
     secrets:
       - tls_ca_pem
     configs:
-      - squid_conf
-      - storeid_db
+      - source: squid_conf
+        target: /etc/squid/squid.conf
+      - source: storeid_db
+        target: /etc/squid/storeid.db
     ports:
       - 3128:3128
     restart: ${RESTART_POLICY}
