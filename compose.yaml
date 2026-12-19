@@ -4,6 +4,12 @@ secrets:
   tls_ca_pem:
     file: ${TLS_CA_PEM}
 
+configs:
+  squid_conf:
+    file: ./Dockerfile.d/etc/squid.conf
+  storeid_db:
+    file: ./Dockerfile.d/etc/storeid.db
+
 services:
   squid:
     container_name: *project_name
@@ -22,16 +28,17 @@ services:
         SQUID_SIGNATURE_DIGEST: ${SQUID_SIGNATURE_DIGEST}
     volumes:
       - cache:/var/cache/squid
-      - ./Dockerfile.d/etc/squid.conf:/etc/squid/squid.conf:ro,z
-      - ./Dockerfile.d/etc/storeid.db:/etc/squid/storeid.db:ro,z
     secrets:
       - tls_ca_pem
+    configs:
+      - squid_conf
+      - storeid_db
     ports:
       - 3128:3128
-    dns:
-      - 1.1.1.1
-      - 1.0.0.1
-      - 8.8.8.8
+    # dns:
+    #   - 1.1.1.1
+    #   - 1.0.0.1
+    #   - 8.8.8.8
     restart: ${RESTART_POLICY}
 
 volumes:

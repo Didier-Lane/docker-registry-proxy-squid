@@ -130,7 +130,7 @@ Run `make build` to build the Docker image
 >Create the file `/etc/systemd/system/docker.service.d/http-proxy.conf` with the following content
 
 ```shell
-mkdir -p /etc/systemd/system/docker.service.d
+sudo mkdir -p /etc/systemd/system/docker.service.d
 
 cat <<EOF | sudo tee /etc/systemd/system/docker.service.d/http-proxy.conf
 [Service]
