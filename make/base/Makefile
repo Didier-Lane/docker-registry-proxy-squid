@@ -94,6 +94,13 @@ override DEPENDENCIES 	+= jq
 endif
 endif
 
+# adds the cosign dependency for trivy
+ifneq (,$(findstring trivy,$(DEPENDENCIES)))
+ifeq (,$(findstring cosign,$(DEPENDENCIES)))
+override DEPENDENCIES 	+= cosign
+endif
+endif
+
 endif
 
 # appends selected dependencies makefiles to the include list
