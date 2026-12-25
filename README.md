@@ -174,7 +174,7 @@ Run `make up` to start the Registry Proxy
 | BUILDKIT_PROGRESS     | Sets the type of the [BuildKit progress output](https://docs.docker.com/build/building/variables/#buildkit_progress) | `auto`
 | DEBIAN_VERSION        | Version of The [Debian Image](https://hub.docker.com/_/debian) to use for building | `13.6-slim`
 | DEBIAN_DIGEST        | Digest of The [Debian Image Tag](https://hub.docker.com/_/debian/tags) to use for building | `sha256:9bb8a3626890e084ab54e888fdd7c4b6d2f119071cd4c5dc5fecb4d73062aa5f`
-| SQUID_VERSION         | [Squid Release version](https://github.com/squid-cache/squid/releases) used for building | `7_6`
+| SQUID_VERSION         | [Squid Release version](https://github.com/squid-cache/squid/releases) used for building | `SQUID_7_6`
 | SQUID_ARCHIVE_DIGEST         | Digest of the [Squid Release](https://github.com/squid-cache/squid/releases) archive | `sha256:852178fdc37c5b0786a934fc990c7d2fffc82acf19b2284be209b96431d25992`
 | SQUID_SIGNATURE_DIGEST         | Digest of the [Squid Release](https://github.com/squid-cache/squid/releases) archive signature | `sha256:3e3e929270eee0e45cbebe9d253353b991a25468de9b26126a2f6d70efd2193c`
 | IMAGE_REPOSITORY      | Name of the Docker image built | `registry-proxy`
