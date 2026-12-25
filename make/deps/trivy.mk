@@ -1,7 +1,7 @@
 TRIVY_REPOSITORY			:= aquasecurity/trivy
-TRIVY_VERSION				?= v0.77.0
-TRIVY_DIGEST				?= sha256:c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
-TRIVY_BUNDLE_DIGEST			?= sha256:20d4321d198f3973916ec59be549d0b7459c134cb2286c8d059e85914c30b59e
+TRIVY_VERSION				:= v0.77.0
+TRIVY_DIGEST				:= sha256:c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+TRIVY_BUNDLE_DIGEST			:= sha256:20d4321d198f3973916ec59be549d0b7459c134cb2286c8d059e85914c30b59e
 TRIVY_CERT_IDENTITY			:= https://github.com/aquasecurity/trivy/.github/workflows/reusable-release.yaml@refs/tags/$(TRIVY_VERSION)
 TRIVY_CERT_OIDC_ISSUER		:= https://token.actions.githubusercontent.com
 TRIVY_BIN					:= $(BIN_DIR)/trivy
