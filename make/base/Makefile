@@ -51,6 +51,9 @@ ifneq (,$(DEPENDENCIES))
 # list of dependencies makefiles
 DEPS_MAKEFILES 			:= $(shell find ./make -type f -name '*.mk' -path '*/deps/*')
 
+# override dependencies before the .env file exists
+ifeq (,$(wildcard .env))
+
 # adds the host dependency
 ifeq (,$(findstring host,$(DEPENDENCIES)))
 override DEPENDENCIES 	+= host
@@ -77,18 +80,20 @@ override DEPENDENCIES 	+= dockerhub
 endif
 endif
 
-# adds the jq dependency for github or dockerhub
+# adds the github dependency for jq, yq, cosign or trivy
+ifneq (,$(firstword $(filter jq yq cosign trivy,$(DEPENDENCIES))))
+ifeq (,$(findstring github,$(DEPENDENCIES)))
+override DEPENDENCIES 	+= github
+endif
+endif
+
+# adds the jq dependency for dockerhub or github
 ifneq (,$(firstword $(filter dockerhub github,$(DEPENDENCIES))))
 ifeq (,$(findstring jq,$(DEPENDENCIES)))
 override DEPENDENCIES 	+= jq
 endif
 endif
 
-# adds the github dependency for jq or yq
-ifneq (,$(firstword $(filter jq yq,$(DEPENDENCIES))))
-ifeq (,$(findstring github,$(DEPENDENCIES)))
-override DEPENDENCIES 	+= github
-endif
 endif
 
 # appends selected dependencies makefiles to the include list
