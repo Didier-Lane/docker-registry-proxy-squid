@@ -8,6 +8,8 @@ COSIGN_CERT_IDENTITY			:= keyless@projectsigstore.iam.gserviceaccount.com
 COSIGN_CERT_OIDC_ISSUER			:= https://accounts.google.com
 COSIGN_BIN						:= $(BIN_DIR)/cosign
 
+CHECK_TARGETS 					+= cosign/check
+
 define cosign_current_version
 cosign version --json | jq -r '.gitVersion'
 endef

@@ -49,10 +49,18 @@ DEPENDENCIES			?= $(DEPS)
 ifneq (,$(DEPENDENCIES))
 
 # list of dependencies makefiles
-DEPS_MAKEFILES 			:= $(shell find ./make -type f -name '*.mk' -path '*/deps/*')
+DEPS_MAKEFILES 			:= $(shell find ./make -type f -name '*.mk' -path '*/deps/*' | sort)
 
 # override dependencies before the .env file exists
 ifeq (,$(wildcard .env))
+
+# adds all dependencies
+ifeq (ALL,$(DEPENDENCIES))
+
+override DEPENDENCIES 	:= $(foreach d,$(DEPS_MAKEFILES),$(subst ./make/deps/,,$(subst .mk,,$(d))))
+
+# manage dependencies
+else
 
 # adds the host dependency
 ifeq (,$(findstring host,$(DEPENDENCIES)))
@@ -101,12 +109,17 @@ override DEPENDENCIES 	+= cosign
 endif
 endif
 
-endif
+endif # end of manage dependencies
+
+endif # end of wildcard .env
 
 # appends selected dependencies makefiles to the include list
 INCLUDED_MAKEFILES		+= $(filter $(foreach dep,$(DEPENDENCIES),%/deps/$(dep).mk),$(DEPS_MAKEFILES))
 
 endif
+
+# initiliaze check targets
+CHECK_TARGETS			:=
 
 # includes sub makefiles from the "make" directory
 -include $(INCLUDED_MAKEFILES)
