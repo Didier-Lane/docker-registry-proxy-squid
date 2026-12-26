@@ -4,6 +4,8 @@ JQ_DIGEST		:= sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb45149
 JQ_ASSET		:= jq-$(OS)-$(ARCH)
 JQ_BIN			:= $(BIN_DIR)/jq
 
+CHECK_TARGETS 	+= jq/check
+
 $(JQ_BIN): $(BIN_DIR)
 	if [[ ! -f "$(JQ_BIN)" ]] \
 		|| [[ "$$( jq --version )" != "$(JQ_VERSION)" ]]; then

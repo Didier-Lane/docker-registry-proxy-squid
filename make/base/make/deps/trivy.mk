@@ -8,6 +8,8 @@ TRIVY_BIN					:= $(BIN_DIR)/trivy
 TRIVY_ASSET_PATTERN			:= trivy_%s_%s-%sbit.tar.gz%s
 TRIVY_VERSION_SUBSTITUTION	:= s/^v//g
 
+CHECK_TARGETS 				+= trivy/check
+
 define trivy_short_version
 echo "$(TRIVY_VERSION)" | sed '$(TRIVY_VERSION_SUBSTITUTION)'
 endef
