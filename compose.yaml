@@ -25,6 +25,10 @@ services:
         SQUID_ARCHIVE_DIGEST: ${SQUID_ARCHIVE_DIGEST}
         SQUID_SIGNATURE: ${SQUID_SIGNATURE}
         SQUID_SIGNATURE_DIGEST: ${SQUID_SIGNATURE_DIGEST}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - cache:/var/cache/squid
     secrets:
